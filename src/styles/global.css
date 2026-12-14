@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+.course-glow {
+  background: rgba(219, 234, 254, 0.8);
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.24);
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.4rem;
+}

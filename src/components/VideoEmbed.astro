@@ -1,0 +1,53 @@
+---
+interface Props {
+  youtubeId?: string;
+  title: string;
+  featured?: boolean;
+}
+
+const { youtubeId, title, featured = false } = Astro.props;
+const isReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
+---
+
+<div
+  class:list={[
+    "relative aspect-video w-full overflow-hidden rounded-lg border",
+    featured ? "border-blue-600/50 bg-slate-100" : "border-slate-200 bg-slate-100",
+  ]}
+>
+  {
+    isReady ? (
+      <iframe
+        class="h-full w-full"
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+        title={`Demo video: ${title}`}
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      />
+    ) : (
+      <div
+        role="img"
+        aria-label={`Demo video placeholder for ${title}`}
+        class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-blue-50/40 p-5 text-center"
+      >
+        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 shadow-2xs">
+          <svg
+            aria-hidden="true"
+            class="h-4 w-4 translate-x-0.5 fill-current"
+            viewBox="0 0 16 16"
+          >
+            <path d="M4 2.5v11l9-5.5-9-5.5z" />
+          </svg>
+        </div>
+        <span class="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700">
+          60–90s Quick Demo Slot
+        </span>
+        <p class="mt-1 max-w-xs text-xs text-slate-500">
+          Paste YouTube ID in <code class="font-mono text-slate-700">src/data/portfolio.ts</code>
+        </p>
+      </div>
+    )
+  }
+</div>

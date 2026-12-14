@@ -1,0 +1,523 @@
+---
+import "../styles/global.css";
+import VideoEmbed from "../components/VideoEmbed.astro";
+import {
+  profile,
+  researchProjects,
+  projects,
+  apCoursesList,
+  testSnapshotRows,
+  dualEnrollmentGroups,
+  sixMonthRoadmap,
+  achievements,
+} from "../data/portfolio";
+
+const safeProfile = {
+  name: profile?.name ?? "Hamzah Khan",
+  domain: profile?.domain ?? "hamzah.dev",
+  schoolContext:
+    profile?.schoolContext ?? "Lambert High School · Suwanee, GA · Class of 2027",
+  headline:
+    profile?.headline ??
+    "Physics-informed ML surrogates for chip & RF systems, plus deterministic edge AI and hardware-software demos.",
+  intro:
+    profile?.intro ??
+    "Focused on VLSI power delivery, electromagnetics surrogates, computer architecture, and low-level systems engineering.",
+  githubProfile: profile?.githubProfile ?? "https://github.com/HamzahtheKhan",
+  scores: profile?.scores ?? [],
+};
+
+const nameParts = safeProfile.name.trim().split(/\s+/);
+const firstName = nameParts[0] ?? safeProfile.name;
+const restName = nameParts.slice(1).join(" ");
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hamzah Khan (hamzah.dev) — Research in static IR-drop ML surrogates & 5G urban RF propagation, plus RISC-V, VLSI, and offline edge AI demos."
+    />
+    <title>{safeProfile.name} — {safeProfile.domain}</title>
+  </head>
+  <body class="min-h-screen bg-slate-50/80 text-slate-900 antialiased selection:bg-blue-700 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 border-b border-blue-900/60 bg-blue-950/95 text-white backdrop-blur-xs">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <a
+          href="#"
+          class="text-sm font-bold tracking-tight text-white transition hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+        >
+          {safeProfile.name}
+        </a>
+
+        <nav aria-label="Primary sections" class="flex flex-wrap items-center gap-4 font-mono text-[11px] font-medium uppercase tracking-wider text-blue-100/90 sm:gap-6 sm:text-xs">
+          <a href="#research" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Research
+          </a>
+          <a href="#demos" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Demos
+          </a>
+          <a href="#academics" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Academics
+          </a>
+          <a href="#roadmap" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            C · Unix · Verilog · ML
+          </a>
+          <a href="#achievements" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Achievements
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-12">
+      <!-- HERO -->
+      <section aria-labelledby="hero-heading" class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
+          {safeProfile.schoolContext}
+        </p>
+
+        <h1
+          id="hero-heading"
+          class="mt-2.5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl"
+        >
+          {firstName}{" "}
+          {restName && <span class="text-blue-700">{restName}</span>}
+        </h1>
+
+        <p class="mt-3 max-w-3xl text-lg font-medium leading-snug text-slate-800 sm:text-xl">
+          {safeProfile.headline}
+        </p>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          {safeProfile.intro}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <a
+            href="#research"
+            class="inline-flex items-center rounded-md bg-blue-700 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-2xs transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            Research ↓
+          </a>
+          <a
+            href="#demos"
+            class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            Demos ↓
+          </a>
+          <a
+            href="#academics"
+            class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            Academics ↓
+          </a>
+          <a
+            href={safeProfile.githubProfile}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50/60 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 transition hover:border-blue-300 hover:bg-blue-100/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            GitHub ↗
+          </a>
+        </div>
+
+        <!-- KEY METRICS -->
+        <dl class="mt-7 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
+          {
+            (safeProfile.scores ?? []).map((s, idx) => (
+              <div
+                class:list={[
+                  "rounded-lg border px-4 py-3",
+                  idx === 0
+                    ? "border-blue-200/80 bg-blue-50/40"
+                    : "border-slate-200/75 bg-slate-50/60",
+                ]}
+              >
+                <dt class="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                  {s.label}
+                </dt>
+                <dd class="mt-1 text-sm font-bold tabular-nums text-slate-950">{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <!-- 1. RESEARCH (3-TILE ROW) -->
+      <section id="research" aria-labelledby="research-heading" class="pt-12">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          Research &amp; Track
+        </p>
+        <h2 id="research-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Physics-Guided ML &amp; ECE Focus
+        </h2>
+
+        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            (researchProjects ?? []).map((item, idx) => (
+              <article
+                class:list={[
+                  "flex flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
+                  idx === 0 ? "border-blue-700/40" : "border-slate-200/90",
+                ]}
+              >
+                <div class:list={["h-1 w-full", idx === 0 ? "bg-blue-700" : "bg-blue-950/80"]} />
+
+                <div class="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                        {item.tag}
+                      </span>
+                      <span class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
+                        {item.status}
+                      </span>
+                    </div>
+
+                    <h3 class="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950">
+                      {item.title}
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-700">
+                      {item.summary}
+                    </p>
+
+                    <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/70">
+                      {item.metric}
+                    </p>
+                  </div>
+
+                  <div class="mt-4 border-t border-slate-100 pt-3.5">
+                    <ul aria-label="Research topics and tools" class="flex flex-wrap gap-1.5">
+                      {(item.stack ?? []).map((tech) => (
+                        <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
+                      {item.githubUrl && (
+                        <a
+                          href={item.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="text-blue-700 underline-offset-4 hover:underline"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+                      {item.noteUrl && (
+                        <a
+                          href={item.noteUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                        >
+                          {item.noteLabel ?? "Note"} ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 2. PROJECT DEMOS (3-TILE ROW ON DESKTOP) -->
+      <section id="demos" aria-labelledby="demos-heading" class="pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          Projects &amp; Quick Demos
+        </p>
+        <h2 id="demos-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Edge AI &amp; Systems Builds
+        </h2>
+
+        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            (projects ?? []).map((project) => (
+              <article
+                class:list={[
+                  "flex flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
+                  project.featured ? "border-blue-700/40" : "border-slate-200/90",
+                ]}
+              >
+                <div>
+                  <div class:list={["h-1 w-full", project.featured ? "bg-blue-700" : "bg-slate-200"]} />
+                  <div class="p-5 pb-0">
+                    <div class="mb-3 flex items-center justify-between gap-2">
+                      <span
+                        class:list={[
+                          "rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider",
+                          project.featured
+                            ? "bg-blue-700 text-white"
+                            : "bg-slate-100 text-slate-700",
+                        ]}
+                      >
+                        {project.slotTag}
+                      </span>
+                      <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                    </div>
+
+                    <VideoEmbed
+                      youtubeId={project.youtubeId}
+                      title={project.title}
+                      featured={project.featured}
+                    />
+
+                    <h3 class="mt-3.5 text-lg font-bold tracking-tight text-slate-950">
+                      {project.title}
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+                      {project.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="p-5 pt-3.5">
+                  <div class="border-t border-slate-100 pt-3">
+                    <ul aria-label="Technologies used" class="flex flex-wrap gap-1.5">
+                      {(project.stack ?? []).map((tech) => (
+                        <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        class="text-blue-700 underline-offset-4 hover:underline"
+                      >
+                        GitHub ↗
+                      </a>
+                      {project.designDocUrl && (
+                        <a
+                          href={project.designDocUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                        >
+                          Design Doc ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. ACADEMICS -->
+      <section id="academics" aria-labelledby="academics-heading" class="pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          Academic Profile
+        </p>
+        <h2 id="academics-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          AP Coursework, Scores &amp; Dual Enrollment
+        </h2>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-12">
+          <!-- LEFT COLUMN: AP COURSES -->
+          <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs lg:col-span-6">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+              AP Courses (Completed &amp; In-Progress)
+            </h3>
+
+            <div class="mt-3 flex items-center justify-between border-b border-slate-200 pb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <span>Course</span>
+              <span>Score / Status</span>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              {
+                (apCoursesList ?? []).map((row) => {
+                  const isInProgress = row.mark === "In-Progress";
+                  return (
+                    <div class="flex items-center justify-between gap-3 py-2 text-xs sm:text-sm">
+                      <span
+                        class:list={[
+                          row.glow
+                            ? "course-glow font-medium text-slate-950"
+                            : isInProgress
+                              ? "text-slate-500"
+                              : "font-medium text-slate-900",
+                        ]}
+                      >
+                        {row.course}
+                      </span>
+                      <span
+                        class:list={[
+                          "shrink-0 font-mono text-xs sm:text-sm",
+                          isInProgress
+                            ? "rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
+                            : "font-bold tabular-nums text-blue-700",
+                        ]}
+                      >
+                        {row.mark}
+                      </span>
+                    </div>
+                  );
+                })
+              }
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: TEST SCORES & DUAL ENROLLMENT -->
+          <div class="space-y-5 lg:col-span-6">
+            <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+                Test Scores &amp; GPA
+              </h3>
+              <div class="mt-3 divide-y divide-slate-100">
+                {
+                  (testSnapshotRows ?? []).map((row) => (
+                    <div class="flex items-baseline justify-between gap-3 py-2.5 text-xs sm:text-sm">
+                      <span class="text-slate-600">{row.course}</span>
+                      <span class="text-right font-mono text-xs font-bold tabular-nums text-slate-950 sm:text-sm">
+                        {row.mark}
+                      </span>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+                Dual Enrollment &amp; University Coursework
+              </h3>
+              <div class="mt-4 space-y-4">
+                {
+                  (dualEnrollmentGroups ?? []).map((group) => (
+                    <div>
+                      <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        {group.institution}
+                      </div>
+                      <div class="mt-1 divide-y divide-slate-100">
+                        {
+                          (group.courses ?? []).map((c) => {
+                            const isUpcoming =
+                              c.mark === "In-Progress" || c.mark === "Planned";
+                            return (
+                              <div class="flex items-baseline justify-between gap-3 py-2 text-xs sm:text-sm">
+                                <div>
+                                  <span
+                                    class:list={[
+                                      "font-semibold text-slate-950",
+                                      c.glow && "course-glow",
+                                    ]}
+                                  >
+                                    {c.course}
+                                  </span>
+                                  <span class="ml-2 font-mono text-[11px] text-slate-500">
+                                    · {c.meta}
+                                  </span>
+                                </div>
+                                <span
+                                  class:list={[
+                                    "shrink-0 font-mono text-xs sm:text-sm",
+                                    isUpcoming
+                                      ? "rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
+                                      : "font-bold tabular-nums text-blue-700",
+                                  ]}
+                                >
+                                  {c.mark}
+                                </span>
+                              </div>
+                            );
+                          })
+                        }
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 6-MONTH TRAJECTORY (SINGLE ROW) -->
+      <section id="roadmap" aria-labelledby="roadmap-heading" class="pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          6-Month Trajectory
+        </p>
+        <h2 id="roadmap-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          C, Unix, Verilog &amp; Neural Networks
+        </h2>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            (sixMonthRoadmap ?? []).map((item) => (
+              <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-mono text-base font-bold text-slate-950">{item.area}</h3>
+                  <span class="rounded bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-700">
+                    {item.window}
+                  </span>
+                </div>
+                <p class="mt-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {item.detail}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 5. SELECTED ACHIEVEMENTS -->
+      <section id="achievements" aria-labelledby="achievements-heading" class="pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          Highlights &amp; Credentials
+        </p>
+        <h2 id="achievements-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Competitions, Leadership &amp; Certifications
+        </h2>
+
+        <div class="mt-5 divide-y divide-slate-100 rounded-xl border border-slate-200/90 bg-white px-5 shadow-2xs">
+          {
+            (achievements ?? []).map((ach) => (
+              <div class="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:gap-5">
+                <span class="w-40 shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-blue-700">
+                  {ach.badge}
+                </span>
+                <p class="text-sm leading-relaxed text-slate-700">{ach.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-slate-500 sm:px-8">
+        <span>{safeProfile.name} · {safeProfile.schoolContext}</span>
+        <a
+          href={safeProfile.githubProfile}
+          target="_blank"
+          rel="noreferrer"
+          class="font-semibold text-blue-700 hover:underline"
+        >
+          github.com/HamzahtheKhan ↗
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>
