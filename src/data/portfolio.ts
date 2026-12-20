@@ -1,4 +1,3 @@
-
 export interface ResearchItem {
   id: string;
   tag: string;
@@ -19,6 +18,7 @@ export interface ProjectItem {
   title: string;
   featured?: boolean;
   summary: string;
+  insight?: string;
   stack: string[];
   youtubeId?: string;
   githubUrl: string;
@@ -56,61 +56,85 @@ export interface AchievementItem {
 
 export const profile = {
   name: "Hamzah Khan",
-  domain: "hamzah.dev",
+  domain: "hamzahkhan.dev",
   schoolContext: "Lambert High School · Suwanee, Georgia · Class of 2027",
   headline:
-    "",
-  intro: "Senior at Lambert High School with a strong foundation in physics and math, exploring semiconductors, RF systems, and chip design through independent simulations and low-level coding. Building skills in C, Unix, Verilog, and machine learning while seeking asynchronous technical feedback from industry engineers.",
+    "Modeling wireless interference and chip power bottlenecks, plus hands-on hardware and computer architecture builds.",
+  intro:
+    "Senior at Lambert High School exploring RF systems, VLSI interconnects, and computer architecture through independent simulations, low-level coding, and benchtop prototyping. Focused on understanding real trade-offs—what breaks, why it breaks, and how to fix it.",
   githubProfile: "https://github.com/HamzahtheKhan",
   scores: [
     { label: "ACT Composite", value: "36" },
     { label: "SAT Total", value: "1580 (790 M · 790 EBRW)" },
-    { label: "GPA (Weighted | Unweighted)", value: "4.53 / 4.0  |   4.0 / 4.0" },
+    { label: "GPA (Weighted | Unweighted)", value: "4.53 / 4.0  |  4.0 / 4.0" },
   ],
 };
 
-
+// BUCKET 1: Research & Modeling Projects
 export const researchProjects: ResearchItem[] = [
   {
-    id: "static-ir-drop-prediction",
-    tag: "01 · Static IR-Drop prediction",
-    status: "Phase1 Active Research",
-    title: "Fast Chip Voltage-Drop Predictor",
+    id: "canyon-rf",
+    tag: "01 · 5G Street-Canyon Modeling",
+    status: "Active Build",
+    title: "Why Adding More 5G Towers Can Make Dead Zones Worse",
     summary:
-      "Modeling 2D microprocessor power grids via sparse linear algebra (Gv=i) to train an ML surrogate that predicts time-critical static IR-drop hotspots faster than direct solvers.",
-    metric: "Independent Research for purpose of learning under mentorship of  XX, Static Timing Analysis expert at Marvell/Intel with patents in this subject.",
-    stack: ["Python", "PyTorch", "SciPy", "VLSI PDN"],
-    githubUrl: "https://github.com/HamzahtheKhan/static-ir-drop-prediction",
-    noteLabel: "PDF Note",
-    noteUrl: "https://github.com/HamzahtheKhan/static-ir-drop-prediction/blob/main/docs/Fast%20Static%20IR-Drop%20Prediction.pdf",
+      "Interactive 2D street-canyon simulator modeling how buildings block 5G signals and how uncoordinated antennas interfere with each other. Built with a Python (FastAPI + NumPy) path-loss/SINR engine and a lightweight React visualizer.",
+    metric:
+      "Key Insight: Past an optimal pole count, uncoordinated omni antennas cause dead zones to rebound due to co-channel interference—motivating a 3-channel frequency reuse toggle. Independent exploration with asynchronous RF feedback from Jason McGlothlin (Verizon).",
+    stack: ["Python", "NumPy", "FastAPI", "React", "3GPP UMi", "SINR"],
+    githubUrl: "https://github.com/HamzahtheKhan",
   },
   {
-    id: "5g-urban-rf-surrogate",
-    tag: "02 · 5G Wireless Signal & Coverage Simulator",
-    status: "Active Research",
-    title: "5G Urban Radio Frequency Propagation Surrogate",
+    id: "static-ir-drop-prediction",
+    tag: "02 · Chip Power-Grid Modeling",
+    status: "Independent Study",
+    title: "Spotting Power-Grid Bottlenecks on a Chip",
     summary:
-      "Simulate how 5G signals degrade in dense city buildings to optimize cell tower placement and Network speed.",
-    metric: "Independent wireless and networking project under mentorship of Jason McGlothlin- System Performance Engineer and RF expert at Verizon",
-    stack: ["Python", "PyTorch", "Electromagnetics", "5G RF"],
-    githubUrl: "https://github.com/HamzahtheKhan",
-  }
+      "Models 2D microprocessor power delivery networks using sparse linear algebra (Gv = i) to explore how dense current draws create voltage-drop hotspots before fabrication.",
+    metric:
+      "Key Insight: Simplified grid modeling highlights why power-grid geometry drives local voltage sag—built to learn solver bottlenecks rather than replace commercial EDA sign-off.",
+    stack: ["Python", "SciPy", "Sparse Linear Algebra", "VLSI PDN"],
+    githubUrl: "https://github.com/HamzahtheKhan/static-ir-drop-prediction",
+    noteLabel: "PDF Note",
+    noteUrl:
+      "https://github.com/HamzahtheKhan/static-ir-drop-prediction/blob/main/docs/Fast%20Static%20IR-Drop%20Prediction.pdf",
+  },
 ];
 
-export const projects: ProjectItem[] = [
+// BUCKET 2: Hands-On Hardware Build
+export const hardwareProjects: ProjectItem[] = [
   {
     id: "fall-distress-detector",
-    slotTag: "Lead Demo · Edge AI",
+    slotTag: "Benchtop Prototype · Offline Edge",
     period: "2026",
-    title: "Offline Fall & Distress Detector",
+    title: "On-Device Fall Detection Without the Cloud",
     featured: true,
     summary:
-      "On-device inertial fall & distress detection with pure-C INT8 inference and zero cloud streaming.",
-    stack: ["C", "INT8 Edge AI", "Embedded IMU"],
+      "A privacy-first fall and distress detector built to run locally on constrained hardware (Raspberry Pi + IMU accelerometer) with zero internet dependency or cloud streaming.",
+    insight:
+      "Focus: Low-latency local triggering and handling false positives from everyday drops and bumps.",
+    stack: ["Raspberry Pi", "C", "IMU Sensor", "Offline Processing"],
     youtubeId: "REPLACE_WITH_FALL_DETECTOR_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/fall-distress-detector",
     designDocUrl:
       "https://github.com/HamzahtheKhan/fall-distress-detector/blob/main/docs/DESIGN.md",
+  },
+];
+
+// BUCKET 3: Computer Architecture & VLSI Explorations
+export const architectureProjects: ProjectItem[] = [
+  {
+    id: "alu-risc-v-8bit",
+    slotTag: "01 · Digital Logic",
+    period: "2026",
+    title: "8-Bit RISC-V ALU",
+    summary:
+      "Bitwise arithmetic logic unit and status flags implemented in C, verified against 1,000+ Python test vectors for edge cases.",
+    insight:
+      "Focus: Catching subtle overflow, carry, and sign-extension bugs before porting to Verilog RTL.",
+    stack: ["C", "RISC-V", "Python Test Vectors"],
+    youtubeId: "REPLACE_WITH_ALU_YT_ID",
+    githubUrl: "https://github.com/HamzahtheKhan/alu-risc-v-8bit",
   },
   {
     id: "rc-wire-delay",
@@ -118,30 +142,23 @@ export const projects: ProjectItem[] = [
     period: "2026",
     title: "RC Wire Delay Simulator",
     summary:
-      "Elmore delay interconnect modeling with a Java Spring Boot engine and interactive React visualizer.",
+      "Visualizes why chip wires aren't 'free'—models Elmore delay scaling with a Java Spring Boot backend and an interactive React frontend.",
+    insight:
+      "Focus: Seeing how unbuffered wire delay grows quadratically with length, forcing repeaters in real layouts.",
     stack: ["Java", "Spring Boot", "React", "Elmore Delay"],
     youtubeId: "REPLACE_WITH_RC_WIRE_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/rc-wire-delay-simulator",
   },
   {
-    id: "alu-risc-v-8bit",
-    slotTag: "03 · Computer Architecture",
-    period: "2026",
-    title: "8-Bit RISC-V ALU",
-    summary:
-      "Bitwise ALU and status flags in C, validated against 1,000+ Python overflow and edge-case vectors.",
-    stack: ["C", "RISC-V", "Python Tests"],
-    youtubeId: "REPLACE_WITH_ALU_YT_ID",
-    githubUrl: "https://github.com/HamzahtheKhan/alu-risc-v-8bit",
-  },
-  {
     id: "cpu-tpu-bottleneck",
-    slotTag: "04 · Systems Telemetry",
+    slotTag: "03 · Computer Architecture",
     period: "2026",
     title: "CPU / TPU Bottleneck Simulator",
     summary:
-      "Multi-core concurrency and saturation profiler in Java 21 pinpointing throughput inflection points.",
-    stack: ["Java 21", "Concurrency", "Telemetry"],
+      "Explores when processors stall on math versus memory bandwidth using a Java 21 concurrency and throughput profiler.",
+    insight:
+      "Focus: Pinpointing the inflection point where adding more threads stops helping performance.",
+    stack: ["Java 21", "Concurrency", "Performance Profiling"],
     youtubeId: "REPLACE_WITH_BOTTLENECK_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/cpu-tpu-bottleneck-simulator",
   },
@@ -227,7 +244,7 @@ export const sixMonthRoadmap: RoadmapItem[] = [
   {
     area: "C",
     window: "Next 6 Mo",
-    detail: "Memory layout, deterministic buffers, bitwise I/O, and INT8 edge routines.",
+    detail: "Memory layout, deterministic buffers, bitwise I/O, and embedded routines.",
   },
   {
     area: "Unix",
@@ -237,12 +254,13 @@ export const sixMonthRoadmap: RoadmapItem[] = [
   {
     area: "Verilog",
     window: "Next 6 Mo",
-    detail: "Port my 8-bit RISC-V ALU to synthesizable Verilog RTL and verify it against a C reference model using self-checking testbenches..",
+    detail:
+      "Port my 8-bit RISC-V ALU to synthesizable Verilog RTL and verify it against a C reference model using self-checking testbenches.",
   },
   {
     area: "Machine Learning",
     window: "Next 6 Mo",
-    detail: "Neural Networks and Deep Learning hands-on courses",
+    detail: "Neural Networks and Deep Learning hands-on courses.",
   },
 ];
 

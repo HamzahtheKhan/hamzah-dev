@@ -4,7 +4,8 @@ import VideoEmbed from "../components/VideoEmbed.astro";
 import {
   profile,
   researchProjects,
-  projects,
+  hardwareProjects,
+  architectureProjects,
   apCoursesList,
   testSnapshotRows,
   dualEnrollmentGroups,
@@ -14,15 +15,15 @@ import {
 
 const safeProfile = {
   name: profile?.name ?? "Hamzah Khan",
-  domain: profile?.domain ?? "hamzah.dev",
+  domain: profile?.domain ?? "hamzahkhan.dev",
   schoolContext:
     profile?.schoolContext ?? "Lambert High School · Suwanee, GA · Class of 2027",
   headline:
     profile?.headline ??
-    "Physics-informed ML surrogates for chip & RF systems, plus deterministic edge AI and hardware-software demos.",
+    "Modeling wireless interference and chip power bottlenecks, plus hands-on hardware and computer architecture builds.",
   intro:
     profile?.intro ??
-    "Focused on VLSI power delivery, electromagnetics surrogates, computer architecture, and low-level systems engineering.",
+    "Focused on RF systems, VLSI interconnects, and computer architecture.",
   githubProfile: profile?.githubProfile ?? "https://github.com/HamzahtheKhan",
   scores: profile?.scores ?? [],
 };
@@ -39,7 +40,7 @@ const restName = nameParts.slice(1).join(" ");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Hamzah Khan (hamzah.dev) — Research in static IR-drop ML surrogates & 5G urban RF propagation, plus RISC-V, VLSI, and offline edge AI demos."
+      content="Hamzah Khan (hamzahkhan.dev) — Independent 5G street-canyon and chip power-grid modeling, hands-on Raspberry Pi hardware, and computer architecture/VLSI explorations."
     />
     <title>{safeProfile.name} — {safeProfile.domain}</title>
   </head>
@@ -65,14 +66,14 @@ const restName = nameParts.slice(1).join(" ");
           <a href="#research" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
             Research
           </a>
-          <a href="#demos" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-            Demos
+          <a href="#hardware" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Hardware
+          </a>
+          <a href="#architecture" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+            Arch &amp; VLSI
           </a>
           <a href="#academics" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
             Academics
-          </a>
-          <a href="#roadmap" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-            C · Unix · Verilog · ML
           </a>
           <a href="#achievements" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
             Achievements
@@ -108,19 +109,19 @@ const restName = nameParts.slice(1).join(" ");
             href="#research"
             class="inline-flex items-center rounded-md bg-blue-700 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-2xs transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
-            Research ↓
+            Research &amp; Modeling ↓
           </a>
           <a
-            href="#demos"
+            href="#hardware"
             class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
-            Demos ↓
+            Hardware Build ↓
           </a>
           <a
-            href="#academics"
+            href="#architecture"
             class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
-            Academics ↓
+            Arch &amp; VLSI ↓
           </a>
           <a
             href={safeProfile.githubProfile}
@@ -154,16 +155,19 @@ const restName = nameParts.slice(1).join(" ");
         </dl>
       </section>
 
-      <!-- 1. RESEARCH (3-TILE ROW) -->
+      <!-- 1. RESEARCH & MODELING PROJECTS -->
       <section id="research" aria-labelledby="research-heading" class="pt-12">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          Research &amp; Track
+          01 · Flagship Depth
         </p>
         <h2 id="research-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          Physics-Guided ML &amp; ECE Focus
+          Research &amp; Modeling Projects
         </h2>
+        <p class="mt-1.5 max-w-3xl text-sm text-slate-600">
+          Independent modeling and simulation builds documenting assumptions, failure modes, and trade-offs rather than published lab work.
+        </p>
 
-        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
           {
             (researchProjects ?? []).map((item, idx) => (
               <article
@@ -192,7 +196,7 @@ const restName = nameParts.slice(1).join(" ");
                       {item.summary}
                     </p>
 
-                    <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/70">
+                    <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium leading-relaxed text-slate-700 ring-1 ring-slate-200/70">
                       {item.metric}
                     </p>
                   </div>
@@ -236,46 +240,111 @@ const restName = nameParts.slice(1).join(" ");
         </div>
       </section>
 
-      <!-- 2. PROJECT DEMOS (3-TILE ROW ON DESKTOP) -->
-      <section id="demos" aria-labelledby="demos-heading" class="pt-14">
+      <!-- 2. HANDS-ON HARDWARE BUILD -->
+      <section id="hardware" aria-labelledby="hardware-heading" class="pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          Projects &amp; Quick Demos
+          02 · Physical Execution
         </p>
-        <h2 id="demos-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          Edge AI &amp; Systems Builds
+        <h2 id="hardware-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Hands-On Hardware Build
         </h2>
 
-        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 grid gap-5">
           {
-            (projects ?? []).map((project) => (
-              <article
-                class:list={[
-                  "flex flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
-                  project.featured ? "border-blue-700/40" : "border-slate-200/90",
-                ]}
-              >
-                <div>
-                  <div class:list={["h-1 w-full", project.featured ? "bg-blue-700" : "bg-slate-200"]} />
-                  <div class="p-5 pb-0">
-                    <div class="mb-3 flex items-center justify-between gap-2">
-                      <span
-                        class:list={[
-                          "rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider",
-                          project.featured
-                            ? "bg-blue-700 text-white"
-                            : "bg-slate-100 text-slate-700",
-                        ]}
-                      >
-                        {project.slotTag}
-                      </span>
-                      <span class="font-mono text-xs text-slate-500">{project.period}</span>
-                    </div>
-
+            (hardwareProjects ?? []).map((project) => (
+              <article class="overflow-hidden rounded-xl border border-blue-700/40 bg-white shadow-2xs transition hover:shadow-sm">
+                <div class="h-1 w-full bg-blue-700" />
+                <div class="grid gap-6 p-5 md:grid-cols-12 md:items-center">
+                  <div class="md:col-span-5">
                     <VideoEmbed
                       youtubeId={project.youtubeId}
                       title={project.title}
                       featured={project.featured}
                     />
+                  </div>
+                  <div class="flex flex-col justify-between md:col-span-7">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="rounded bg-blue-700 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
+                          {project.slotTag}
+                        </span>
+                        <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                      </div>
+
+                      <h3 class="mt-3 text-xl font-bold tracking-tight text-slate-950">
+                        {project.title}
+                      </h3>
+                      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+                        {project.summary}
+                      </p>
+                      {project.insight && (
+                        <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/70">
+                          {project.insight}
+                        </p>
+                      )}
+                    </div>
+
+                    <div class="mt-4 border-t border-slate-100 pt-3">
+                      <ul aria-label="Technologies used" class="flex flex-wrap gap-1.5">
+                        {(project.stack ?? []).map((tech) => (
+                          <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="text-blue-700 underline-offset-4 hover:underline"
+                        >
+                          GitHub ↗
+                        </a>
+                        {project.designDocUrl && (
+                          <a
+                            href={project.designDocUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                          >
+                            Design Doc ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 3. COMPUTER ARCHITECTURE & VLSI EXPLORATIONS -->
+      <section id="architecture" aria-labelledby="architecture-heading" class="pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+          03 · Foundations
+        </p>
+        <h2 id="architecture-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Computer Architecture &amp; VLSI Explorations
+        </h2>
+
+        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {
+            (architectureProjects ?? []).map((project) => (
+              <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
+                <div>
+                  <div class="h-1 w-full bg-slate-200" />
+                  <div class="p-5 pb-0">
+                    <div class="mb-3 flex items-center justify-between gap-2">
+                      <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700">
+                        {project.slotTag}
+                      </span>
+                      <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                    </div>
+
+                    <VideoEmbed youtubeId={project.youtubeId} title={project.title} />
 
                     <h3 class="mt-3.5 text-lg font-bold tracking-tight text-slate-950">
                       {project.title}
@@ -283,6 +352,11 @@ const restName = nameParts.slice(1).join(" ");
                     <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
                       {project.summary}
                     </p>
+                    {project.insight && (
+                      <p class="mt-2.5 text-xs font-medium text-slate-500">
+                        {project.insight}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -305,16 +379,6 @@ const restName = nameParts.slice(1).join(" ");
                       >
                         GitHub ↗
                       </a>
-                      {project.designDocUrl && (
-                        <a
-                          href={project.designDocUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
-                        >
-                          Design Doc ↗
-                        </a>
-                      )}
                     </div>
                   </div>
                 </div>
@@ -324,7 +388,7 @@ const restName = nameParts.slice(1).join(" ");
         </div>
       </section>
 
-      <!-- 3. ACADEMICS -->
+      <!-- 4. ACADEMICS -->
       <section id="academics" aria-labelledby="academics-heading" class="pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           Academic Profile
@@ -454,7 +518,7 @@ const restName = nameParts.slice(1).join(" ");
         </div>
       </section>
 
-      <!-- 4. 6-MONTH TRAJECTORY (SINGLE ROW) -->
+      <!-- 5. 6-MONTH TRAJECTORY -->
       <section id="roadmap" aria-labelledby="roadmap-heading" class="pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           6-Month Trajectory
@@ -482,7 +546,7 @@ const restName = nameParts.slice(1).join(" ");
         </div>
       </section>
 
-      <!-- 5. SELECTED ACHIEVEMENTS -->
+      <!-- 6. SELECTED ACHIEVEMENTS -->
       <section id="achievements" aria-labelledby="achievements-heading" class="pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           Highlights &amp; Credentials
