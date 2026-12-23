@@ -1,12 +1,15 @@
 ---
 interface Props {
   youtubeId?: string;
+  vimeoId?: string;
   title: string;
   featured?: boolean;
 }
 
-const { youtubeId, title, featured = false } = Astro.props;
-const isReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
+const { youtubeId, vimeoId, title, featured = false } = Astro.props;
+
+const isVimeoReady = Boolean(vimeoId && !vimeoId.startsWith("REPLACE_WITH_"));
+const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
 ---
 
 <div
@@ -16,7 +19,17 @@ const isReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
   ]}
 >
   {
-    isReady ? (
+    isVimeoReady ? (
+      <iframe
+        class="h-full w-full"
+        src={`https://player.vimeo.com/video/${vimeoId}?dnt=1`}
+        title={`Demo video: ${title}`}
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+      />
+    ) : isYouTubeReady ? (
       <iframe
         class="h-full w-full"
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
@@ -45,7 +58,7 @@ const isReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
           60–90s Quick Demo Slot
         </span>
         <p class="mt-1 max-w-xs text-xs text-slate-500">
-          Paste YouTube ID in <code class="font-mono text-slate-700">src/data/portfolio.ts</code>
+          Paste Vimeo or YouTube ID in <code class="font-mono text-slate-700">src/data/portfolio.ts</code>
         </p>
       </div>
     )

@@ -6,6 +6,8 @@ export interface ResearchItem {
   summary: string;
   metric: string;
   stack: string[];
+  vimeoId?: string;
+  youtubeId?: string;
   githubUrl?: string;
   noteLabel?: string;
   noteUrl?: string;
@@ -20,6 +22,7 @@ export interface ProjectItem {
   summary: string;
   insight?: string;
   stack: string[];
+  vimeoId?: string;
   youtubeId?: string;
   githubUrl: string;
   designDocUrl?: string;
@@ -78,10 +81,11 @@ export const researchProjects: ResearchItem[] = [
     status: "Active Build",
     title: "Why Adding More 5G Towers Can Make Dead Zones Worse",
     summary:
-      "Interactive 2D street-canyon modeling of how buildings block 5G signals and how uncoordinated antennas interfere with each other. Uses 3.5 GHz clear vs. blocked path-loss constants(LOS/NLOS), a receiver-by-pole gain matrix, adding signal and interference in linear power (mW) to compute signal-to-interference(SINR) ratio, and greedy tower placement, with a FastAPI/React viewer.",
+      "Interactive 2D street-canyon modeling of how buildings block 5G signals and how uncoordinated antennas interfere with each other. Uses 3.5 GHz clear vs. blocked path-loss constants (LOS/NLOS), a receiver-by-pole gain matrix, adding signal and interference in linear power (mW) to compute signal-to-interference-plus-noise ratio (SINR), and greedy tower placement, with a FastAPI/React viewer.",
     metric:
       "Key Insight: Past an optimal pole count, uncoordinated omni antennas cause dead zones to rebound due to co-channel interference—motivating a 3-channel frequency reuse toggle. Independent exploration with asynchronous RF feedback from Jason McGlothlin (Verizon).",
     stack: ["Python", "NumPy", "FastAPI", "React", "3GPP UMi", "SINR"],
+    vimeoId: "1257527025",
     githubUrl: "https://github.com/HamzahtheKhan",
   },
   {

@@ -192,6 +192,17 @@ const restName = nameParts.slice(1).join(" ");
                       </span>
                     </div>
 
+                    {(item.vimeoId || item.youtubeId) && (
+                      <div class="mt-3">
+                        <VideoEmbed
+                          vimeoId={item.vimeoId}
+                          youtubeId={item.youtubeId}
+                          title={item.title}
+                          featured={idx === 0}
+                        />
+                      </div>
+                    )}
+
                     <h3 class="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950">
                       {item.title}
                     </h3>
@@ -260,6 +271,7 @@ const restName = nameParts.slice(1).join(" ");
                 <div class="grid gap-6 p-5 md:grid-cols-12 md:items-center">
                   <div class="md:col-span-5">
                     <VideoEmbed
+                      vimeoId={project.vimeoId}
                       youtubeId={project.youtubeId}
                       title={project.title}
                       featured={project.featured}
@@ -347,7 +359,11 @@ const restName = nameParts.slice(1).join(" ");
                       <span class="font-mono text-xs text-slate-500">{project.period}</span>
                     </div>
 
-                    <VideoEmbed youtubeId={project.youtubeId} title={project.title} />
+                    <VideoEmbed
+                      vimeoId={project.vimeoId}
+                      youtubeId={project.youtubeId}
+                      title={project.title}
+                    />
 
                     <h3 class="mt-3.5 text-lg font-bold tracking-tight text-slate-950">
                       {project.title}
