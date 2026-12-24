@@ -11,6 +11,7 @@ export interface ResearchItem {
   title: string;
   summary: string;
   metric: string;
+  feedback?: string;
   stack: string[];
   phases: PhaseItem[];
   vimeoId?: string;
@@ -91,9 +92,10 @@ export const researchProjects: ResearchItem[] = [
     status: "Active Build",
     title: "Why Adding More 5G Towers Can Make Dead Zones Worse",
     summary:
-      "Built a 2D 3.5 GHz street-canyon simulator (FastAPI/React) modeling LOS/NLOS path loss, a receiver-by-pole gain matrix, linear-mW SINR, and greedy tower placement.",
+      "Interactive 2D street-canyon simulator (FastAPI/React) modeling 3.5 GHz clear vs. blocked signal loss (LOS/NLOS), a receiver-by-pole gain matrix, linear-power (mW) signal-plus-interference math for SINR, and greedy (step-by-step best-spot) tower placement.",
     metric:
-      "Discovered that past an optimal density, 1-channel towers actually worsen dead zones via interference—so I added a 3-channel reuse fix. Personal RF feedback: Jason McGlothlin (Verizon).",
+      "Discovered that once towers are packed tighter than the sweet spot, 1-channel towers actually worsen dead zones via interference; so I added a 3-channel reuse fix.",
+    feedback: "Jason McGlothlin (Verizon) — personal RF feedback",
     stack: ["Python", "NumPy", "FastAPI", "React", "3GPP UMi", "SINR"],
     phases: [
       { label: "P1 · Live", status: "done", text: "Static 2D LOS/NLOS + 3-channel reuse toggle (shipped)." },
