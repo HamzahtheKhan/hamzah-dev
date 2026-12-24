@@ -14,6 +14,7 @@ export interface ResearchItem {
   stack: string[];
   phases: PhaseItem[];
   vimeoId?: string;
+  vimeoHash?: string;
   youtubeId?: string;
   githubUrl?: string;
   noteLabel?: string;
@@ -31,6 +32,7 @@ export interface ProjectItem {
   stack: string[];
   phases: PhaseItem[];
   vimeoId?: string;
+  vimeoHash?: string;
   youtubeId?: string;
   githubUrl: string;
   designDocUrl?: string;
@@ -98,7 +100,6 @@ export const researchProjects: ResearchItem[] = [
       { label: "P2 · Mar '27", status: "active", text: "Configurable street grids & larger parameter sweeps." },
       { label: "P3 · Jun '27", status: "planned", text: "AI-assisted tower placement optimization." },
     ],
-    vimeoId: "1257527025",
     githubUrl: "https://github.com/HamzahtheKhan",
     noteLabel: "README",
     noteUrl: "https://github.com/HamzahtheKhan",

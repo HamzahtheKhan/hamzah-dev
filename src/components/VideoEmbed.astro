@@ -2,65 +2,98 @@
 interface Props {
   youtubeId?: string;
   vimeoId?: string;
+  vimeoHash?: string;
   title: string;
   featured?: boolean;
+  defaultCollapsed?: boolean;
 }
 
-const { youtubeId, vimeoId, title, featured = false } = Astro.props;
+const {
+  youtubeId,
+  vimeoId,
+  vimeoHash,
+  title,
+  featured = false,
+  defaultCollapsed = false,
+} = Astro.props;
 
 const isVimeoReady = Boolean(vimeoId && !vimeoId.startsWith("REPLACE_WITH_"));
 const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_"));
+const hasVideo = isVimeoReady || isYouTubeReady;
+
+const vimeoParams = new URLSearchParams({
+  dnt: "1",
+  loop: "1",
+  title: "0",
+  byline: "0",
+  portrait: "0",
+});
+if (vimeoHash) {
+  vimeoParams.set("h", vimeoHash);
+}
 ---
 
-<div
+<details
+  open={!defaultCollapsed}
   class:list={[
-    "relative aspect-video w-full overflow-hidden rounded-lg border",
-    featured ? "border-blue-600/50 bg-slate-100" : "border-slate-200 bg-slate-100",
+    "group overflow-hidden rounded-lg border bg-slate-50/70",
+    featured ? "border-blue-600/50" : "border-slate-200",
   ]}
 >
-  {
-    isVimeoReady ? (
-      <iframe
-        class="h-full w-full"
-        src={`https://player.vimeo.com/video/${vimeoId}?dnt=1&loop=1&title=0&byline=0&portrait=0`}
-        title={`Demo video: ${title}`}
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-      />
-    ) : isYouTubeReady ? (
-      <iframe
-        class="h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
-        title={`Demo video: ${title}`}
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen
-      />
-    ) : (
-      <div
-        role="img"
-        aria-label={`Demo video coming soon for ${title}`}
-        class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-blue-50/40 p-5 text-center"
-      >
-        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 shadow-2xs">
-          <svg
-            aria-hidden="true"
-            class="h-4 w-4 translate-x-0.5 fill-current"
-            viewBox="0 0 16 16"
-          >
-            <path d="M4 2.5v11l9-5.5-9-5.5z" />
-          </svg>
+  <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 transition hover:bg-slate-100/80 [&::-webkit-details-marker]:hidden">
+    <span class="flex items-center gap-2">
+      <span class:list={["h-2 w-2 rounded-full", hasVideo ? "bg-emerald-600" : "bg-blue-500"]} />
+      {hasVideo ? "Demo Video" : "Demo Video Coming Soon"}
+    </span>
+    <span class="text-[10px] text-slate-500 group-open:hidden">Show ▾</span>
+    <span class="hidden text-[10px] text-slate-500 group-open:inline">Hide ▴</span>
+  </summary>
+
+  <div class="relative aspect-video w-full border-t border-slate-200/80 bg-slate-100">
+    {
+      isVimeoReady ? (
+        <iframe
+          class="h-full w-full"
+          src={`https://player.vimeo.com/video/${vimeoId}?${vimeoParams.toString()}`}
+          title={`Demo video: ${title}`}
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+        />
+      ) : isYouTubeReady ? (
+        <iframe
+          class="h-full w-full"
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+          title={`Demo video: ${title}`}
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label={`Demo video coming soon for ${title}`}
+          class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-blue-50/40 p-5 text-center"
+        >
+          <div class="flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 shadow-2xs">
+            <svg
+              aria-hidden="true"
+              class="h-4 w-4 translate-x-0.5 fill-current"
+              viewBox="0 0 16 16"
+            >
+              <path d="M4 2.5v11l9-5.5-9-5.5z" />
+            </svg>
+          </div>
+          <span class="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700">
+            Demo Video Coming Soon
+          </span>
+          <p class="mt-1 max-w-xs text-xs text-slate-500">
+            Short walkthrough clip in progress.
+          </p>
         </div>
-        <span class="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700">
-          Demo Video Coming Soon
-        </span>
-        <p class="mt-1 max-w-xs text-xs text-slate-500">
-          Short walkthrough clip in progress.
-        </p>
-      </div>
-    )
-  }
-</div>
+      )
+    }
+  </div>
+</details>
