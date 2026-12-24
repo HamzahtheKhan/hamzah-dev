@@ -102,6 +102,7 @@ export const researchProjects: ResearchItem[] = [
       { label: "P2 · Mar '27", status: "active", text: "Configurable street grids & larger parameter sweeps." },
       { label: "P3 · Jun '27", status: "planned", text: "AI-assisted tower placement optimization." },
     ],
+	vimeoId: "1257727150",
     githubUrl: "https://github.com/HamzahtheKhan",
     noteLabel: "README",
     noteUrl: "https://github.com/HamzahtheKhan",
