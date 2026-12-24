@@ -22,7 +22,7 @@ const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_
     isVimeoReady ? (
       <iframe
         class="h-full w-full"
-        src={`https://player.vimeo.com/video/${vimeoId}?dnt=1`}
+        src={`https://player.vimeo.com/video/${vimeoId}?dnt=1&loop=1&title=0&byline=0&portrait=0`}
         title={`Demo video: ${title}`}
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -32,7 +32,7 @@ const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_
     ) : isYouTubeReady ? (
       <iframe
         class="h-full w-full"
-        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
         title={`Demo video: ${title}`}
         loading="lazy"
         referrerpolicy="strict-origin-when-cross-origin"
@@ -42,7 +42,7 @@ const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_
     ) : (
       <div
         role="img"
-        aria-label={`Demo video placeholder for ${title}`}
+        aria-label={`Demo video coming soon for ${title}`}
         class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-blue-50/40 p-5 text-center"
       >
         <div class="flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 shadow-2xs">
@@ -55,10 +55,10 @@ const isYouTubeReady = Boolean(youtubeId && !youtubeId.startsWith("REPLACE_WITH_
           </svg>
         </div>
         <span class="mt-2.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-blue-700">
-          60–90s Quick Demo Slot
+          Demo Video Coming Soon
         </span>
         <p class="mt-1 max-w-xs text-xs text-slate-500">
-          Paste Vimeo or YouTube ID in <code class="font-mono text-slate-700">src/data/portfolio.ts</code>
+          Short walkthrough clip in progress.
         </p>
       </div>
     )

@@ -159,7 +159,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 1. RESEARCH & MODELING PROJECTS -->
-      <section id="research" aria-labelledby="research-heading" class="pt-12">
+      <section id="research" aria-labelledby="research-heading" class="scroll-mt-20 pt-12">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           01 · Flagship Depth
         </p>
@@ -167,7 +167,7 @@ const restName = nameParts.slice(1).join(" ");
           Research &amp; Modeling Projects
         </h2>
         <p class="mt-1.5 max-w-3xl text-sm text-slate-600">
-          Independent modeling and simulation builds documenting assumptions, failure modes, and trade-offs rather than published lab work.
+          Independent modeling and simulation builds progressing from static prototypes (P1) to configurable datasets (P2, Mar '27) and AI/ML integration (P3, Jun '27).
         </p>
 
         <div class="mt-5 grid gap-5 md:grid-cols-2">
@@ -175,7 +175,7 @@ const restName = nameParts.slice(1).join(" ");
             (researchProjects ?? []).map((item, idx) => (
               <article
                 class:list={[
-                  "flex flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
+                  "flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
                   idx === 0 ? "border-blue-700/40" : "border-slate-200/90",
                 ]}
               >
@@ -192,16 +192,14 @@ const restName = nameParts.slice(1).join(" ");
                       </span>
                     </div>
 
-                    {(item.vimeoId || item.youtubeId) && (
-                      <div class="mt-3">
-                        <VideoEmbed
-                          vimeoId={item.vimeoId}
-                          youtubeId={item.youtubeId}
-                          title={item.title}
-                          featured={idx === 0}
-                        />
-                      </div>
-                    )}
+                    <div class="mt-3">
+                      <VideoEmbed
+                        vimeoId={item.vimeoId}
+                        youtubeId={item.youtubeId}
+                        title={item.title}
+                        featured={idx === 0}
+                      />
+                    </div>
 
                     <h3 class="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950">
                       {item.title}
@@ -213,6 +211,41 @@ const restName = nameParts.slice(1).join(" ");
                     <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium leading-relaxed text-slate-700 ring-1 ring-slate-200/70">
                       {item.metric}
                     </p>
+
+                    {item.phases && item.phases.length > 0 && (
+                      <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
+                        <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${item.title}`}>
+                          {item.phases.map((p, pIdx) => (
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={pIdx === 0 ? "true" : "false"}
+                              data-phase-tab={String(pIdx)}
+                              class:list={[
+                                "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
+                                pIdx === 0
+                                  ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
+                                  : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
+                              ]}
+                            >
+                              {p.label}
+                            </button>
+                          ))}
+                        </div>
+                        {item.phases.map((p, pIdx) => (
+                          <div
+                            role="tabpanel"
+                            data-phase-panel={String(pIdx)}
+                            class:list={[
+                              "px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-700",
+                              pIdx !== 0 && "hidden",
+                            ]}
+                          >
+                            {p.text}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div class="mt-4 border-t border-slate-100 pt-3.5">
@@ -242,7 +275,7 @@ const restName = nameParts.slice(1).join(" ");
                           rel="noreferrer"
                           class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
                         >
-                          {item.noteLabel ?? "Note"} ↗
+                          {item.noteLabel ?? "README"} ↗
                         </a>
                       )}
                     </div>
@@ -255,7 +288,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 2. HANDS-ON HARDWARE BUILD -->
-      <section id="hardware" aria-labelledby="hardware-heading" class="pt-14">
+      <section id="hardware" aria-labelledby="hardware-heading" class="scroll-mt-20 pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           02 · Physical Execution
         </p>
@@ -266,7 +299,7 @@ const restName = nameParts.slice(1).join(" ");
         <div class="mt-5 grid gap-5">
           {
             (hardwareProjects ?? []).map((project) => (
-              <article class="overflow-hidden rounded-xl border border-blue-700/40 bg-white shadow-2xs transition hover:shadow-sm">
+              <article class="min-w-0 overflow-hidden rounded-xl border border-blue-700/40 bg-white shadow-2xs transition hover:shadow-sm">
                 <div class="h-1 w-full bg-blue-700" />
                 <div class="grid gap-6 p-5 md:grid-cols-12 md:items-center">
                   <div class="md:col-span-5">
@@ -296,6 +329,41 @@ const restName = nameParts.slice(1).join(" ");
                         <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/70">
                           {project.insight}
                         </p>
+                      )}
+
+                      {project.phases && project.phases.length > 0 && (
+                        <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
+                          <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
+                            {project.phases.map((p, pIdx) => (
+                              <button
+                                type="button"
+                                role="tab"
+                                aria-selected={pIdx === 0 ? "true" : "false"}
+                                data-phase-tab={String(pIdx)}
+                                class:list={[
+                                  "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
+                                  pIdx === 0
+                                    ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
+                                    : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
+                                ]}
+                              >
+                                {p.label}
+                              </button>
+                            ))}
+                          </div>
+                          {project.phases.map((p, pIdx) => (
+                            <div
+                              role="tabpanel"
+                              data-phase-panel={String(pIdx)}
+                              class:list={[
+                                "px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-700",
+                                pIdx !== 0 && "hidden",
+                              ]}
+                            >
+                              {p.text}
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
 
@@ -337,7 +405,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 3. COMPUTER ARCHITECTURE & VLSI EXPLORATIONS -->
-      <section id="architecture" aria-labelledby="architecture-heading" class="pt-14">
+      <section id="architecture" aria-labelledby="architecture-heading" class="scroll-mt-20 pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           03 · Foundations
         </p>
@@ -348,7 +416,7 @@ const restName = nameParts.slice(1).join(" ");
         <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {
             (architectureProjects ?? []).map((project) => (
-              <article class="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
+              <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
                 <div>
                   <div class="h-1 w-full bg-slate-200" />
                   <div class="p-5 pb-0">
@@ -376,6 +444,42 @@ const restName = nameParts.slice(1).join(" ");
                         {project.insight}
                       </p>
                     )}
+
+                    {project.phases && project.phases.length > 0 && (
+                      <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
+                        <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
+                          {project.phases.map((p, pIdx) => (
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={pIdx === 0 ? "true" : "false"}
+                              data-phase-tab={String(pIdx)}
+                              title={p.label}
+                              class:list={[
+                                "flex-1 cursor-pointer truncate px-1.5 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-tight transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
+                                pIdx === 0
+                                  ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
+                                  : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
+                              ]}
+                            >
+                              {p.label}
+                            </button>
+                          ))}
+                        </div>
+                        {project.phases.map((p, pIdx) => (
+                          <div
+                            role="tabpanel"
+                            data-phase-panel={String(pIdx)}
+                            class:list={[
+                              "px-2.5 py-2 font-mono text-[10.5px] leading-snug text-slate-700",
+                              pIdx !== 0 && "hidden",
+                            ]}
+                          >
+                            {p.text}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -398,6 +502,16 @@ const restName = nameParts.slice(1).join(" ");
                       >
                         GitHub ↗
                       </a>
+                      {project.designDocUrl && (
+                        <a
+                          href={project.designDocUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                        >
+                          README ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -408,7 +522,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 4. ACADEMICS -->
-      <section id="academics" aria-labelledby="academics-heading" class="pt-14">
+      <section id="academics" aria-labelledby="academics-heading" class="scroll-mt-20 pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           Academic Profile
         </p>
@@ -538,7 +652,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 5. 6-MONTH TRAJECTORY -->
-      <section id="roadmap" aria-labelledby="roadmap-heading" class="pt-14">
+      <section id="roadmap" aria-labelledby="roadmap-heading" class="scroll-mt-20 pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           6-Month Trajectory
         </p>
@@ -566,7 +680,7 @@ const restName = nameParts.slice(1).join(" ");
       </section>
 
       <!-- 6. SELECTED ACHIEVEMENTS -->
-      <section id="achievements" aria-labelledby="achievements-heading" class="pt-14">
+      <section id="achievements" aria-labelledby="achievements-heading" class="scroll-mt-20 pt-14">
         <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
           Highlights &amp; Credentials
         </p>
@@ -602,5 +716,47 @@ const restName = nameParts.slice(1).join(" ");
         </a>
       </div>
     </footer>
+
+    <script>
+      const activeClasses = [
+        "border-b-2",
+        "border-emerald-600",
+        "bg-white",
+        "text-emerald-800",
+      ];
+      const inactiveClasses = [
+        "text-slate-500",
+        "hover:bg-white/70",
+        "hover:text-slate-800",
+      ];
+
+      document.querySelectorAll("[data-phase-tabs]").forEach((group) => {
+        const tabs = group.querySelectorAll("[data-phase-tab]");
+        const panels = group.querySelectorAll("[data-phase-panel]");
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.getAttribute("data-phase-tab");
+
+            tabs.forEach((t) => {
+              const isSelected = t.getAttribute("data-phase-tab") === target;
+              t.setAttribute("aria-selected", isSelected ? "true" : "false");
+              if (isSelected) {
+                t.classList.remove(...inactiveClasses);
+                t.classList.add(...activeClasses);
+              } else {
+                t.classList.remove(...activeClasses);
+                t.classList.add(...inactiveClasses);
+              }
+            });
+
+            panels.forEach((panel) => {
+              const isMatch = panel.getAttribute("data-phase-panel") === target;
+              panel.classList.toggle("hidden", !isMatch);
+            });
+          });
+        });
+      });
+    </script>
   </body>
 </html>

@@ -1,3 +1,9 @@
+export interface PhaseItem {
+  label: string;
+  status: "done" | "active" | "planned";
+  text: string;
+}
+
 export interface ResearchItem {
   id: string;
   tag: string;
@@ -6,6 +12,7 @@ export interface ResearchItem {
   summary: string;
   metric: string;
   stack: string[];
+  phases: PhaseItem[];
   vimeoId?: string;
   youtubeId?: string;
   githubUrl?: string;
@@ -22,6 +29,7 @@ export interface ProjectItem {
   summary: string;
   insight?: string;
   stack: string[];
+  phases: PhaseItem[];
   vimeoId?: string;
   youtubeId?: string;
   githubUrl: string;
@@ -81,12 +89,19 @@ export const researchProjects: ResearchItem[] = [
     status: "Active Build",
     title: "Why Adding More 5G Towers Can Make Dead Zones Worse",
     summary:
-      "Interactive 2D street-canyon modeling of how buildings block 5G signals and how uncoordinated antennas interfere with each other. Uses 3.5 GHz clear vs. blocked path-loss constants (LOS/NLOS), a receiver-by-pole gain matrix, adding signal and interference in linear power (mW) to compute signal-to-interference-plus-noise ratio (SINR), and greedy tower placement, with a FastAPI/React viewer.",
+      "Built a 2D 3.5 GHz street-canyon simulator (FastAPI/React) modeling LOS/NLOS path loss, a receiver-by-pole gain matrix, linear-mW SINR, and greedy tower placement.",
     metric:
-      "Key Insight: Past an optimal pole count, uncoordinated omni antennas cause dead zones to rebound due to co-channel interference—motivating a 3-channel frequency reuse toggle. Independent exploration with asynchronous RF feedback from Jason McGlothlin (Verizon).",
+      "Discovered that past an optimal density, 1-channel towers actually worsen dead zones via interference—so I added a 3-channel reuse fix. Personal RF feedback: Jason McGlothlin (Verizon).",
     stack: ["Python", "NumPy", "FastAPI", "React", "3GPP UMi", "SINR"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "Static 2D LOS/NLOS + 3-channel reuse toggle (shipped)." },
+      { label: "P2 · Mar '27", status: "active", text: "Configurable street grids & larger parameter sweeps." },
+      { label: "P3 · Jun '27", status: "planned", text: "AI-assisted tower placement optimization." },
+    ],
     vimeoId: "1257527025",
     githubUrl: "https://github.com/HamzahtheKhan",
+    noteLabel: "README",
+    noteUrl: "https://github.com/HamzahtheKhan",
   },
   {
     id: "static-ir-drop-prediction",
@@ -96,8 +111,13 @@ export const researchProjects: ResearchItem[] = [
     summary:
       "Models 2D microprocessor power delivery networks using sparse linear algebra (Gv = i) to explore how dense current draws create voltage-drop hotspots before fabrication.",
     metric:
-      "Key Insight: Simplified grid modeling highlights why power-grid geometry drives local voltage sag—built to learn solver bottlenecks rather than replace commercial EDA sign-off.",
+      "Simplified grid modeling highlights why power-grid geometry drives local voltage sag—built to learn solver bottlenecks rather than replace commercial EDA sign-off.",
     stack: ["Python", "SciPy", "Sparse Linear Algebra", "VLSI PDN"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "Static 2D Gv = i sparse grid solver (shipped)." },
+      { label: "P2 · Mar '27", status: "active", text: "Larger synthetic PDN benchmarks & profiling." },
+      { label: "P3 · Jun '27", status: "planned", text: "ML surrogate model for fast hotspot prediction." },
+    ],
     githubUrl: "https://github.com/HamzahtheKhan/static-ir-drop-prediction",
     noteLabel: "PDF Note",
     noteUrl:
@@ -118,6 +138,11 @@ export const hardwareProjects: ProjectItem[] = [
     insight:
       "Focus: Low-latency local triggering and handling false positives from everyday drops and bumps.",
     stack: ["Raspberry Pi", "C", "IMU Sensor", "Offline Processing"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "Threshold-based local trigger on static logs." },
+      { label: "P2 · Mar '27", status: "active", text: "Expanded IMU dataset & false-positive tuning." },
+      { label: "P3 · Jun '27", status: "planned", text: "TinyML on-device fall classifier." },
+    ],
     youtubeId: "REPLACE_WITH_FALL_DETECTOR_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/fall-distress-detector",
     designDocUrl:
@@ -137,8 +162,14 @@ export const architectureProjects: ProjectItem[] = [
     insight:
       "Focus: Catching subtle overflow, carry, and sign-extension bugs before porting to Verilog RTL.",
     stack: ["C", "RISC-V", "Python Test Vectors"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "C reference ALU + 1,000+ test vectors." },
+      { label: "P2 · Mar '27", status: "active", text: "Verilog RTL port & self-checking testbench." },
+      { label: "P3 · Jun '27", status: "planned", text: "AI-generated edge-case fuzzing." },
+    ],
     youtubeId: "REPLACE_WITH_ALU_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/alu-risc-v-8bit",
+    designDocUrl: "https://github.com/HamzahtheKhan/alu-risc-v-8bit#readme",
   },
   {
     id: "rc-wire-delay",
@@ -150,8 +181,14 @@ export const architectureProjects: ProjectItem[] = [
     insight:
       "Focus: Seeing how unbuffered wire delay grows quadratically with length, forcing repeaters in real layouts.",
     stack: ["Java", "Spring Boot", "React", "Elmore Delay"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "Fixed Elmore delay visualizer (shipped)." },
+      { label: "P2 · Mar '27", status: "active", text: "Configurable RC trees & repeater insertion." },
+      { label: "P3 · Jun '27", status: "planned", text: "ML wire-delay estimation layer." },
+    ],
     youtubeId: "REPLACE_WITH_RC_WIRE_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/rc-wire-delay-simulator",
+    designDocUrl: "https://github.com/HamzahtheKhan/rc-wire-delay-simulator#readme",
   },
   {
     id: "cpu-tpu-bottleneck",
@@ -163,8 +200,15 @@ export const architectureProjects: ProjectItem[] = [
     insight:
       "Focus: Pinpointing the inflection point where adding more threads stops helping performance.",
     stack: ["Java 21", "Concurrency", "Performance Profiling"],
+    phases: [
+      { label: "P1 · Live", status: "done", text: "Basic thread-scaling profiler (shipped)." },
+      { label: "P2 · Mar '27", status: "active", text: "Multi-workload roofline sweeps." },
+      { label: "P3 · Jun '27", status: "planned", text: "ML workload bottleneck predictor." },
+    ],
     youtubeId: "REPLACE_WITH_BOTTLENECK_YT_ID",
     githubUrl: "https://github.com/HamzahtheKhan/cpu-tpu-bottleneck-simulator",
+    designDocUrl:
+      "https://github.com/HamzahtheKhan/cpu-tpu-bottleneck-simulator#readme",
   },
 ];
 
