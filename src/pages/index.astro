@@ -17,15 +17,11 @@ const safeProfile = {
   name: profile?.name ?? "Hamzah Khan",
   domain: profile?.domain ?? "hamzahkhan.dev",
   schoolContext:
-    profile?.schoolContext ?? "Lambert High School · Suwanee, GA · Class of 2027",
-  headline:
-    profile?.headline ??
-    "Modeling wireless interference and chip power bottlenecks, plus hands-on hardware and computer architecture builds.",
-  intro:
-    profile?.intro ??
-    "Focused on RF systems, VLSI interconnects, and computer architecture.",
+    profile?.schoolContext ??
+    "Lambert High School · Suwanee, Georgia · Class of 2027",
+  summaryLine:
+    "Senior at Lambert High drawn to Electrical & Computer Engineering, building a foundation through research and modeling of wireless interference and chip power bottlenecks, plus hands-on hardware and computer architecture builds, focusing on Verilog, RF and power modeling, and ML-assisted EDA.",
   githubProfile: profile?.githubProfile ?? "https://github.com/HamzahtheKhan",
-  scores: profile?.scores ?? [],
 };
 
 const nameParts = safeProfile.name.trim().split(/\s+/);
@@ -43,328 +39,194 @@ const restName = nameParts.slice(1).join(" ");
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Hamzah Khan (hamzahkhan.dev) — Independent 5G street-canyon and chip power-grid modeling, hands-on Raspberry Pi hardware, and computer architecture/VLSI explorations."
+      content="Hamzah Khan (hamzahkhan.dev) — Senior at Lambert High drawn to Electrical & Computer Engineering, modeling wireless interference and chip power bottlenecks, plus hands-on hardware and computer architecture builds."
     />
     <title>{safeProfile.name} — {safeProfile.domain}</title>
   </head>
-  <body class="min-h-screen bg-slate-50/80 text-slate-900 antialiased selection:bg-blue-700 selection:text-white">
+  <body class="min-h-screen bg-[#fcfbf8] text-slate-900 antialiased selection:bg-[#6f0f1b] selection:text-amber-100">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#6f0f1b] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-amber-100"
     >
       Skip to main content
     </a>
 
     <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 border-b border-blue-900/60 bg-blue-950/95 text-white backdrop-blur-xs">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <header class="sticky top-0 z-40 border-b border-[#c6922c]/45 bg-[#3d060d] text-white">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:flex-nowrap">
         <a
           href="#"
-          class="text-sm font-bold tracking-tight text-white transition hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300"
+          class="group flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5 leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
         >
-          {safeProfile.name}
+          <span class="whitespace-nowrap text-lg font-extrabold tracking-tight text-white transition group-hover:text-amber-200 sm:text-xl">
+            {firstName}{" "}
+            {restName && <span class="text-amber-300">{restName}</span>}
+          </span>
+          <span class="font-mono text-[11px] font-medium tracking-wide text-amber-100/80">
+            Lambert High School · Suwanee, Georgia · Class of 2027
+          </span>
         </a>
 
-        <nav aria-label="Primary sections" class="flex flex-wrap items-center gap-4 font-mono text-[11px] font-medium uppercase tracking-wider text-blue-100/90 sm:gap-6 sm:text-xs">
-          <a href="#research" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-            Research
+        <nav
+          aria-label="Primary sections"
+          class="flex shrink-0 flex-wrap items-center justify-end gap-x-3.5 gap-y-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-wider text-stone-100 sm:gap-x-4 sm:text-[11px]"
+        >
+          <a href="#research" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+            Research &amp; Modeling
           </a>
-          <a href="#hardware" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
-            Hardware
+          <a href="#hardware" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+            Hardware Build
           </a>
-          <a href="#architecture" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <a href="#architecture" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
             Arch &amp; VLSI
           </a>
-          <a href="#academics" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <a href="#roadmap" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+            6-Mo Plan
+          </a>
+          <a href="#academics" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
             Academics
           </a>
-          <a href="#achievements" class="transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
+          <a href="#achievements" class="whitespace-nowrap transition hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
             Achievements
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main-content" class="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 sm:pt-12">
-      <!-- HERO -->
-      <section aria-labelledby="hero-heading" class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
-        <p class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">
-          {safeProfile.schoolContext}
-        </p>
-
-        <h1
-          id="hero-heading"
-          class="mt-2.5 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl"
-        >
-          {firstName}{" "}
-          {restName && <span class="text-blue-700">{restName}</span>}
-        </h1>
-
-        <p class="mt-3 max-w-3xl text-lg font-medium leading-snug text-slate-800 sm:text-xl">
-          {safeProfile.headline}
-        </p>
-        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-          {safeProfile.intro}
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-2.5">
-          <a
-            href="#research"
-            class="inline-flex items-center rounded-md bg-blue-700 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-2xs transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            Research &amp; Modeling ↓
-          </a>
-          <a
-            href="#hardware"
-            class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            Hardware Build ↓
-          </a>
-          <a
-            href="#architecture"
-            class="inline-flex items-center rounded-md border border-slate-300 bg-slate-50/70 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-slate-800 transition hover:border-blue-700 hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-          >
-            Arch &amp; VLSI ↓
           </a>
           <a
             href={safeProfile.githubProfile}
             target="_blank"
             rel="noreferrer"
-            class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50/60 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-blue-700 transition hover:border-blue-300 hover:bg-blue-100/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+            class="whitespace-nowrap rounded border border-amber-300/55 bg-[#590a14] px-2.5 py-1 text-[10.5px] font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-[#6f0f1b] hover:text-white"
           >
             GitHub ↗
           </a>
-        </div>
+        </nav>
+      </div>
+    </header>
 
-        <!-- KEY METRICS -->
-        <dl class="mt-7 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-          {
-            (safeProfile.scores ?? []).map((s, idx) => (
-              <div
-                class:list={[
-                  "rounded-lg border px-4 py-3",
-                  idx === 0
-                    ? "border-blue-200/80 bg-blue-50/40"
-                    : "border-slate-200/75 bg-slate-50/60",
-                ]}
-              >
-                <dt class="font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                  {s.label}
-                </dt>
-                <dd class="mt-1 text-sm font-bold tabular-nums text-slate-950">{s.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </section>
+    <main id="main-content" class="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pt-7">
+      <!-- TOP SUMMARY TILE -->
+      <section
+        aria-labelledby="hero-heading"
+        class="relative overflow-hidden rounded-2xl border border-[#c6922c]/45 bg-white text-slate-900 shadow-xs"
+      >
+        <div class="h-1 w-full bg-gradient-to-r from-[#590a14] via-[#c6922c] to-[#590a14]" />
 
-      <!-- 1. RESEARCH & MODELING PROJECTS -->
-      <section id="research" aria-labelledby="research-heading" class="scroll-mt-20 pt-12">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          01 · Flagship Depth
-        </p>
-        <h2 id="research-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          Research &amp; Modeling Projects
-        </h2>
-        <p class="mt-1.5 max-w-3xl text-sm text-slate-600">
-          Independent modeling and simulation builds progressing from static prototypes (P1) to configurable datasets (P2, Mar '27) and AI/ML integration (P3, Jun '27).
-        </p>
+        <div class="relative px-6 py-5 sm:px-7">
+          <p id="hero-heading" class="max-w-5xl text-[15px] font-medium leading-relaxed text-slate-900 sm:text-base">
+            Senior at Lambert High drawn to{" "}
+            <span class="font-semibold text-[#6f0f1b]">Electrical &amp; Computer Engineering</span>,
+            building a foundation through research and modeling of wireless interference and chip power
+            bottlenecks, plus hands-on hardware and computer architecture builds, focusing on{" "}
+            <span class="inline-flex flex-wrap gap-1.5 align-middle">
+              <span class="rounded border border-[#c6922c]/50 bg-[#fcfbf8] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#590a14]">Verilog / RTL</span>
+              <span class="rounded border border-[#c6922c]/50 bg-[#fcfbf8] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#590a14]">RF &amp; Power Modeling</span>
+              <span class="rounded border border-[#c6922c]/50 bg-[#fcfbf8] px-2 py-0.5 font-mono text-[12px] font-semibold text-[#590a14]">ML-Assisted EDA</span>
+            </span>
+          </p>
 
-        <div class="mt-5 grid gap-5 md:grid-cols-2">
-          {
-            (researchProjects ?? []).map((item, idx) => (
-              <article
-                class:list={[
-                  "flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
-                  idx === 0 ? "border-blue-700/40" : "border-slate-200/90",
-                ]}
-              >
-                <div class:list={["h-1 w-full", idx === 0 ? "bg-blue-700" : "bg-blue-950/80"]} />
-
-                <div class="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-blue-700">
-                        {item.tag}
-                      </span>
-                      <span class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800">
-                        {item.status}
-                      </span>
-                    </div>
-
-                    <div class="mt-3">
-                      <VideoEmbed
-                        vimeoId={item.vimeoId}
-                        vimeoHash={item.vimeoHash}
-                        youtubeId={item.youtubeId}
-                        title={item.title}
-                        featured={idx === 0}
-                        defaultCollapsed={idx !== 0}
-                      />
-                    </div>
-
-                    <h3 class="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950">
-                      {item.title}
-                    </h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-700">
-                      {item.summary}
-                    </p>
-
-                    <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium leading-relaxed text-slate-700 ring-1 ring-slate-200/70">
-                      {item.metric}
-                    </p>
-
-                    {item.feedback && (
-                      <p class="mt-2 border-l-2 border-blue-600 pl-2.5 text-xs text-slate-600">
-                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-800">
-                          RF feedback:
-                        </span>{" "}
-                        <span class="font-medium text-slate-800">{item.feedback}</span>
-                      </p>
-                    )}
-
-                    {item.phases && item.phases.length > 0 && (
-                      <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
-                        <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${item.title}`}>
-                          {item.phases.map((p, pIdx) => (
-                            <button
-                              type="button"
-                              role="tab"
-                              aria-selected={pIdx === 0 ? "true" : "false"}
-                              data-phase-tab={String(pIdx)}
-                              class:list={[
-                                "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
-                                pIdx === 0
-                                  ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
-                                  : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
-                              ]}
-                            >
-                              {p.label}
-                            </button>
-                          ))}
-                        </div>
-                        {item.phases.map((p, pIdx) => (
-                          <div
-                            role="tabpanel"
-                            data-phase-panel={String(pIdx)}
-                            class:list={[
-                              "px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-700",
-                              pIdx !== 0 && "hidden",
-                            ]}
-                          >
-                            {p.text}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div class="mt-4 border-t border-slate-100 pt-3.5">
-                    <ul aria-label="Research topics and tools" class="flex flex-wrap gap-1.5">
-                      {(item.stack ?? []).map((tech) => (
-                        <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
-                      {item.githubUrl && (
-                        <a
-                          href={item.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          class="text-blue-700 underline-offset-4 hover:underline"
-                        >
-                          GitHub ↗
-                        </a>
-                      )}
-                      {item.noteUrl && (
-                        <a
-                          href={item.noteUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
-                        >
-                          {item.noteLabel ?? "README"} ↗
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))
-          }
+          <dl class="mt-4 grid gap-3 border-t border-stone-200 pt-3.5 sm:grid-cols-3">
+            <div class="flex items-baseline justify-between gap-3 rounded-lg border border-stone-200 bg-[#fcfbf8] px-3.5 py-2">
+              <dt class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8a5d0c]">
+                ACT Composite
+              </dt>
+              <dd class="font-mono text-sm font-bold tabular-nums text-[#3d060d]">36</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 rounded-lg border border-stone-200 bg-[#fcfbf8] px-3.5 py-2">
+              <dt class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8a5d0c]">
+                SAT Total
+              </dt>
+              <dd class="font-mono text-sm font-bold tabular-nums text-[#3d060d]">1580 (790 M · 790 EBRW)</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 rounded-lg border border-stone-200 bg-[#fcfbf8] px-3.5 py-2">
+              <dt class="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#8a5d0c]">
+                GPA (W | UW)
+              </dt>
+              <dd class="font-mono text-sm font-bold tabular-nums text-[#3d060d]">4.53 / 4.0 | 4.0 / 4.0</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <!-- 2. HANDS-ON HARDWARE BUILD -->
-      <section id="hardware" aria-labelledby="hardware-heading" class="scroll-mt-20 pt-14">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          02 · Physical Execution
-        </p>
-        <h2 id="hardware-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          Hands-On Hardware Build
-        </h2>
+      <!-- PROJECTS -->
+      <section id="projects" aria-label="Projects" class="pt-9">
+        <!-- 1. RESEARCH & MODELING PROJECTS -->
+        <div id="research" class="scroll-mt-24">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
+            01 · Research &amp; Modeling
+          </h2>
 
-        <div class="mt-5 grid gap-5">
-          {
-            (hardwareProjects ?? []).map((project) => (
-              <article class="min-w-0 overflow-hidden rounded-xl border border-blue-700/40 bg-white shadow-2xs transition hover:shadow-sm">
-                <div class="h-1 w-full bg-blue-700" />
-                <div class="grid gap-6 p-5 md:grid-cols-12 md:items-center">
-                  <div class="md:col-span-5">
-                    <VideoEmbed
-                      vimeoId={project.vimeoId}
-                      vimeoHash={project.vimeoHash}
-                      youtubeId={project.youtubeId}
-                      title={project.title}
-                      featured={project.featured}
-                      defaultCollapsed={true}
-                    />
-                  </div>
-                  <div class="flex flex-col justify-between md:col-span-7">
+          <div class="mt-3 grid gap-5 md:grid-cols-2">
+            {
+              (researchProjects ?? []).map((item, idx) => (
+                <article
+                  class:list={[
+                    "flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm",
+                    idx === 0 ? "border-[#c6922c]/60" : "border-slate-200/90",
+                  ]}
+                >
+                  <div class:list={["h-1 w-full", idx === 0 ? "bg-[#6f0f1b]" : "bg-[#3d060d]"]} />
+
+                  <div class="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <div class="flex items-center justify-between gap-2">
-                        <span class="rounded bg-blue-700 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
-                          {project.slotTag}
+                        <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#6f0f1b]">
+                          {item.tag}
                         </span>
-                        <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                        <span class="rounded border border-amber-300/70 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-medium text-[#8a5d0c]">
+                          {item.status}
+                        </span>
                       </div>
 
-                      <h3 class="mt-3 text-xl font-bold tracking-tight text-slate-950">
-                        {project.title}
+                      <div class="mt-3">
+                        <VideoEmbed
+                          vimeoId={item.vimeoId}
+                          vimeoHash={item.vimeoHash}
+                          youtubeId={item.youtubeId}
+                          title={item.title}
+                          featured={idx === 0}
+                          defaultCollapsed={true}
+                        />
+                      </div>
+
+                      <h3 class="mt-3 text-lg font-bold leading-snug tracking-tight text-slate-950">
+                        {item.title}
                       </h3>
                       <p class="mt-2 text-sm leading-relaxed text-slate-700">
-                        {project.summary}
+                        {item.summary}
                       </p>
-                      {project.insight && (
-                        <p class="mt-3 rounded-md bg-slate-50 px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-slate-200/70">
-                          {project.insight}
+
+                      <p class="mt-3 rounded-md bg-[#fcfbf8] px-3 py-2 font-mono text-[11px] font-medium leading-relaxed text-slate-700 ring-1 ring-stone-200">
+                        {item.metric}
+                      </p>
+
+                      {item.feedback && (
+                        <p class="mt-2 border-l-2 border-[#c6922c] pl-2.5 text-xs text-slate-600">
+                          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8a5d0c]">
+                            RF feedback:
+                          </span>{" "}
+                          <span class="font-medium text-slate-800">{item.feedback}</span>
                         </p>
                       )}
 
-                      {project.phases && project.phases.length > 0 && (
+                      {item.phases && item.phases.length > 0 && (
                         <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
-                          <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
-                            {project.phases.map((p, pIdx) => (
+                          <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${item.title}`}>
+                            {item.phases.map((p, pIdx) => (
                               <button
                                 type="button"
                                 role="tab"
                                 aria-selected={pIdx === 0 ? "true" : "false"}
                                 data-phase-tab={String(pIdx)}
                                 class:list={[
-                                  "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
+                                  "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c6922c]",
                                   pIdx === 0
-                                    ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
+                                    ? "border-b-2 border-[#c6922c] bg-white text-[#590a14]"
                                     : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
                                 ]}
                               >
-                                {p.label}
+                                {p.label.replace(/\bP(\d+)\b/g, "Phase $1")}
                               </button>
                             ))}
                           </div>
-                          {project.phases.map((p, pIdx) => (
+                          {item.phases.map((p, pIdx) => (
                             <div
                               role="tabpanel"
                               data-phase-panel={String(pIdx)}
@@ -380,7 +242,241 @@ const restName = nameParts.slice(1).join(" ");
                       )}
                     </div>
 
-                    <div class="mt-4 border-t border-slate-100 pt-3">
+                    <div class="mt-4 border-t border-slate-100 pt-3.5">
+                      <ul aria-label="Research topics and tools" class="flex flex-wrap gap-1.5">
+                        {(item.stack ?? []).map((tech) => (
+                          <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
+                        {item.githubUrl && (
+                          <a
+                            href={item.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="text-[#6f0f1b] underline-offset-4 hover:text-[#8a5d0c] hover:underline"
+                          >
+                            GitHub ↗
+                          </a>
+                        )}
+                        {item.noteUrl && (
+                          <a
+                            href={item.noteUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="text-slate-600 underline-offset-4 hover:text-[#6f0f1b] hover:underline"
+                          >
+                            {item.noteLabel ?? "README"} ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- 2. HANDS-ON HARDWARE BUILD -->
+        <div id="hardware" class="scroll-mt-24 pt-10">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
+            02 · Hands-On Hardware Build
+          </h2>
+
+          <div class="mt-3 grid gap-5">
+            {
+              (hardwareProjects ?? []).map((project) => (
+                <article class="min-w-0 overflow-hidden rounded-xl border border-[#c6922c]/55 bg-white shadow-2xs transition hover:shadow-sm">
+                  <div class="h-1 w-full bg-[#6f0f1b]" />
+                  <div class="grid gap-6 p-5 md:grid-cols-12 md:items-center">
+                    <div class="md:col-span-5">
+                      <VideoEmbed
+                        vimeoId={project.vimeoId}
+                        vimeoHash={project.vimeoHash}
+                        youtubeId={project.youtubeId}
+                        title={project.title}
+                        featured={project.featured}
+                        defaultCollapsed={true}
+                      />
+                    </div>
+                    <div class="flex flex-col justify-between md:col-span-7">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="rounded bg-[#590a14] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-200">
+                            {project.slotTag}
+                          </span>
+                          <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                        </div>
+
+                        <h3 class="mt-3 text-xl font-bold tracking-tight text-slate-950">
+                          {project.title}
+                        </h3>
+                        <p class="mt-2 text-sm leading-relaxed text-slate-700">
+                          {project.summary}
+                        </p>
+                        {project.insight && (
+                          <p class="mt-3 rounded-md bg-[#fcfbf8] px-3 py-2 font-mono text-[11px] font-medium text-slate-700 ring-1 ring-stone-200">
+                            {project.insight}
+                          </p>
+                        )}
+
+                        {project.phases && project.phases.length > 0 && (
+                          <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
+                            <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
+                              {project.phases.map((p, pIdx) => (
+                                <button
+                                  type="button"
+                                  role="tab"
+                                  aria-selected={pIdx === 0 ? "true" : "false"}
+                                  data-phase-tab={String(pIdx)}
+                                  class:list={[
+                                    "flex-1 cursor-pointer truncate px-2 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c6922c]",
+                                    pIdx === 0
+                                      ? "border-b-2 border-[#c6922c] bg-white text-[#590a14]"
+                                      : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
+                                  ]}
+                                >
+                                  {p.label.replace(/\bP(\d+)\b/g, "Phase $1")}
+                                </button>
+                              ))}
+                            </div>
+                            {project.phases.map((p, pIdx) => (
+                              <div
+                                role="tabpanel"
+                                data-phase-panel={String(pIdx)}
+                                class:list={[
+                                  "px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-700",
+                                  pIdx !== 0 && "hidden",
+                                ]}
+                              >
+                                {p.text}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="mt-4 border-t border-slate-100 pt-3">
+                        <ul aria-label="Technologies used" class="flex flex-wrap gap-1.5">
+                          {(project.stack ?? []).map((tech) => (
+                            <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                        <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            class="text-[#6f0f1b] underline-offset-4 hover:text-[#8a5d0c] hover:underline"
+                          >
+                            GitHub ↗
+                          </a>
+                          {project.designDocUrl && (
+                            <a
+                              href={project.designDocUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              class="text-slate-600 underline-offset-4 hover:text-[#6f0f1b] hover:underline"
+                            >
+                              Design Doc ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- 3. COMPUTER ARCHITECTURE & VLSI EXPLORATIONS -->
+        <div id="architecture" class="scroll-mt-24 pt-10">
+          <h2 class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
+            03 · Computer Architecture &amp; VLSI Explorations
+          </h2>
+
+          <div class="mt-3 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {
+              (architectureProjects ?? []).map((project) => (
+                <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
+                  <div>
+                    <div class="h-1 w-full bg-[#c6922c]/55" />
+                    <div class="p-5 pb-0">
+                      <div class="mb-3 flex items-center justify-between gap-2">
+                        <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700">
+                          {project.slotTag}
+                        </span>
+                        <span class="font-mono text-xs text-slate-500">{project.period}</span>
+                      </div>
+
+                      <VideoEmbed
+                        vimeoId={project.vimeoId}
+                        vimeoHash={project.vimeoHash}
+                        youtubeId={project.youtubeId}
+                        title={project.title}
+                        defaultCollapsed={true}
+                      />
+
+                      <h3 class="mt-3.5 text-lg font-bold tracking-tight text-slate-950">
+                        {project.title}
+                      </h3>
+                      <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
+                        {project.summary}
+                      </p>
+                      {project.insight && (
+                        <p class="mt-2.5 text-xs font-medium text-slate-500">
+                          {project.insight}
+                        </p>
+                      )}
+
+                      {project.phases && project.phases.length > 0 && (
+                        <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
+                          <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
+                            {project.phases.map((p, pIdx) => (
+                              <button
+                                type="button"
+                                role="tab"
+                                aria-selected={pIdx === 0 ? "true" : "false"}
+                                data-phase-tab={String(pIdx)}
+                                title={p.label.replace(/\bP(\d+)\b/g, "Phase $1")}
+                                class:list={[
+                                  "flex-1 cursor-pointer truncate px-1.5 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-tight transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c6922c]",
+                                  pIdx === 0
+                                    ? "border-b-2 border-[#c6922c] bg-white text-[#590a14]"
+                                    : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
+                                ]}
+                              >
+                                {p.label.replace(/\bP(\d+)\b/g, "Phase $1")}
+                              </button>
+                            ))}
+                          </div>
+                          {project.phases.map((p, pIdx) => (
+                            <div
+                              role="tabpanel"
+                              data-phase-panel={String(pIdx)}
+                              class:list={[
+                                "px-2.5 py-2 font-mono text-[10.5px] leading-snug text-slate-700",
+                                pIdx !== 0 && "hidden",
+                              ]}
+                            >
+                              {p.text}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="p-5 pt-3.5">
+                    <div class="border-t border-slate-100 pt-3">
                       <ul aria-label="Technologies used" class="flex flex-wrap gap-1.5">
                         {(project.stack ?? []).map((tech) => (
                           <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
@@ -388,12 +484,13 @@ const restName = nameParts.slice(1).join(" ");
                           </li>
                         ))}
                       </ul>
+
                       <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          class="text-blue-700 underline-offset-4 hover:underline"
+                          class="text-[#6f0f1b] underline-offset-4 hover:text-[#8a5d0c] hover:underline"
                         >
                           GitHub ↗
                         </a>
@@ -402,143 +499,52 @@ const restName = nameParts.slice(1).join(" ");
                             href={project.designDocUrl}
                             target="_blank"
                             rel="noreferrer"
-                            class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+                            class="text-slate-600 underline-offset-4 hover:text-[#6f0f1b] hover:underline"
                           >
-                            Design Doc ↗
+                            README ↗
                           </a>
                         )}
                       </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))
-          }
+                </article>
+              ))
+            }
+          </div>
         </div>
       </section>
 
-      <!-- 3. COMPUTER ARCHITECTURE & VLSI EXPLORATIONS -->
-      <section id="architecture" aria-labelledby="architecture-heading" class="scroll-mt-20 pt-14">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          03 · Foundations
+      <!-- 6-MONTH TRAJECTORY -->
+      <section id="roadmap" aria-labelledby="roadmap-heading" class="scroll-mt-24 pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
+          6-Month Trajectory
         </p>
-        <h2 id="architecture-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          Computer Architecture &amp; VLSI Explorations
+        <h2 id="roadmap-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
+          Surrogates, RTL, Hardware &amp; Verification
         </h2>
 
-        <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {
-            (architectureProjects ?? []).map((project) => (
-              <article class="flex min-w-0 flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
-                <div>
-                  <div class="h-1 w-full bg-slate-200" />
-                  <div class="p-5 pb-0">
-                    <div class="mb-3 flex items-center justify-between gap-2">
-                      <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700">
-                        {project.slotTag}
-                      </span>
-                      <span class="font-mono text-xs text-slate-500">{project.period}</span>
-                    </div>
-
-                    <VideoEmbed
-                      vimeoId={project.vimeoId}
-                      vimeoHash={project.vimeoHash}
-                      youtubeId={project.youtubeId}
-                      title={project.title}
-                      defaultCollapsed={true}
-                    />
-
-                    <h3 class="mt-3.5 text-lg font-bold tracking-tight text-slate-950">
-                      {project.title}
-                    </h3>
-                    <p class="mt-1.5 text-sm leading-relaxed text-slate-700">
-                      {project.summary}
-                    </p>
-                    {project.insight && (
-                      <p class="mt-2.5 text-xs font-medium text-slate-500">
-                        {project.insight}
-                      </p>
-                    )}
-
-                    {project.phases && project.phases.length > 0 && (
-                      <div class="mt-3 rounded-md border border-slate-200/80 bg-slate-50/60" data-phase-tabs>
-                        <div class="flex border-b border-slate-200/80" role="tablist" aria-label={`Roadmap phases for ${project.title}`}>
-                          {project.phases.map((p, pIdx) => (
-                            <button
-                              type="button"
-                              role="tab"
-                              aria-selected={pIdx === 0 ? "true" : "false"}
-                              data-phase-tab={String(pIdx)}
-                              title={p.label}
-                              class:list={[
-                                "flex-1 cursor-pointer truncate px-1.5 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-tight transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-600",
-                                pIdx === 0
-                                  ? "border-b-2 border-emerald-600 bg-white text-emerald-800"
-                                  : "text-slate-500 hover:bg-white/70 hover:text-slate-800",
-                              ]}
-                            >
-                              {p.label}
-                            </button>
-                          ))}
-                        </div>
-                        {project.phases.map((p, pIdx) => (
-                          <div
-                            role="tabpanel"
-                            data-phase-panel={String(pIdx)}
-                            class:list={[
-                              "px-2.5 py-2 font-mono text-[10.5px] leading-snug text-slate-700",
-                              pIdx !== 0 && "hidden",
-                            ]}
-                          >
-                            {p.text}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+            (sixMonthRoadmap ?? []).map((item) => (
+              <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-mono text-base font-bold text-slate-950">{item.area}</h3>
+                  <span class="rounded border border-[#c6922c]/40 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8a5d0c]">
+                    {item.window}
+                  </span>
                 </div>
-
-                <div class="p-5 pt-3.5">
-                  <div class="border-t border-slate-100 pt-3">
-                    <ul aria-label="Technologies used" class="flex flex-wrap gap-1.5">
-                      {(project.stack ?? []).map((tech) => (
-                        <li class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div class="mt-3 flex flex-wrap gap-4 font-mono text-xs font-semibold">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        class="text-blue-700 underline-offset-4 hover:underline"
-                      >
-                        GitHub ↗
-                      </a>
-                      {project.designDocUrl && (
-                        <a
-                          href={project.designDocUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          class="text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
-                        >
-                          README ↗
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </article>
+                <p class="mt-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {item.detail}
+                </p>
+              </div>
             ))
           }
         </div>
       </section>
 
-      <!-- 4. ACADEMICS -->
-      <section id="academics" aria-labelledby="academics-heading" class="scroll-mt-20 pt-14">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+      <!-- ACADEMICS -->
+      <section id="academics" aria-labelledby="academics-heading" class="scroll-mt-24 pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
           Academic Profile
         </p>
         <h2 id="academics-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
@@ -548,7 +554,7 @@ const restName = nameParts.slice(1).join(" ");
         <div class="mt-5 grid gap-5 lg:grid-cols-12">
           <!-- LEFT COLUMN: AP COURSES -->
           <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs lg:col-span-6">
-            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+            <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-[#8a5d0c]">
               AP Courses (Completed &amp; In-Progress)
             </h3>
 
@@ -578,8 +584,8 @@ const restName = nameParts.slice(1).join(" ");
                         class:list={[
                           "shrink-0 font-mono text-xs sm:text-sm",
                           isInProgress
-                            ? "rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
-                            : "font-bold tabular-nums text-blue-700",
+                            ? "rounded border border-amber-300/70 bg-amber-50 px-2 py-0.5 text-xs font-medium text-[#8a5d0c]"
+                            : "font-bold tabular-nums text-[#6f0f1b]",
                         ]}
                       >
                         {row.mark}
@@ -594,7 +600,7 @@ const restName = nameParts.slice(1).join(" ");
           <!-- RIGHT COLUMN: TEST SCORES & DUAL ENROLLMENT -->
           <div class="space-y-5 lg:col-span-6">
             <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-[#8a5d0c]">
                 Test Scores &amp; GPA
               </h3>
               <div class="mt-3 divide-y divide-slate-100">
@@ -612,7 +618,7 @@ const restName = nameParts.slice(1).join(" ");
             </div>
 
             <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs">
-              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-blue-700">
+              <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-[#8a5d0c]">
                 Dual Enrollment &amp; University Coursework
               </h3>
               <div class="mt-4 space-y-4">
@@ -646,8 +652,8 @@ const restName = nameParts.slice(1).join(" ");
                                   class:list={[
                                     "shrink-0 font-mono text-xs sm:text-sm",
                                     isUpcoming
-                                      ? "rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800"
-                                      : "font-bold tabular-nums text-blue-700",
+                                      ? "rounded border border-amber-300/70 bg-amber-50 px-2 py-0.5 text-xs font-medium text-[#8a5d0c]"
+                                      : "font-bold tabular-nums text-[#6f0f1b]",
                                   ]}
                                 >
                                   {c.mark}
@@ -666,37 +672,9 @@ const restName = nameParts.slice(1).join(" ");
         </div>
       </section>
 
-      <!-- 5. 6-MONTH TRAJECTORY -->
-      <section id="roadmap" aria-labelledby="roadmap-heading" class="scroll-mt-20 pt-14">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
-          6-Month Trajectory
-        </p>
-        <h2 id="roadmap-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
-          C, Unix, Verilog &amp; Neural Networks
-        </h2>
-
-        <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {
-            (sixMonthRoadmap ?? []).map((item) => (
-              <div class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-2xs transition hover:-translate-y-0.5 hover:shadow-sm">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-mono text-base font-bold text-slate-950">{item.area}</h3>
-                  <span class="rounded bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-700">
-                    {item.window}
-                  </span>
-                </div>
-                <p class="mt-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {item.detail}
-                </p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
-
-      <!-- 6. SELECTED ACHIEVEMENTS -->
-      <section id="achievements" aria-labelledby="achievements-heading" class="scroll-mt-20 pt-14">
-        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-blue-700">
+      <!-- SELECTED ACHIEVEMENTS -->
+      <section id="achievements" aria-labelledby="achievements-heading" class="scroll-mt-24 pt-14">
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#8a5d0c]">
           Highlights &amp; Credentials
         </p>
         <h2 id="achievements-heading" class="mt-1 text-2xl font-bold tracking-tight text-slate-950">
@@ -707,7 +685,7 @@ const restName = nameParts.slice(1).join(" ");
           {
             (achievements ?? []).map((ach) => (
               <div class="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:gap-5">
-                <span class="w-40 shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-blue-700">
+                <span class="w-40 shrink-0 font-mono text-xs font-bold uppercase tracking-wider text-[#6f0f1b]">
                   {ach.badge}
                 </span>
                 <p class="text-sm leading-relaxed text-slate-700">{ach.text}</p>
@@ -718,14 +696,14 @@ const restName = nameParts.slice(1).join(" ");
       </section>
     </main>
 
-    <footer class="border-t border-slate-200 bg-white">
+    <footer class="border-t border-[#c6922c]/35 bg-white">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 font-mono text-xs text-slate-500 sm:px-8">
         <span>{safeProfile.name} · {safeProfile.schoolContext}</span>
         <a
           href={safeProfile.githubProfile}
           target="_blank"
           rel="noreferrer"
-          class="font-semibold text-blue-700 hover:underline"
+          class="font-semibold text-[#6f0f1b] hover:text-[#8a5d0c] hover:underline"
         >
           github.com/HamzahtheKhan ↗
         </a>
@@ -735,9 +713,9 @@ const restName = nameParts.slice(1).join(" ");
     <script>
       const activeClasses = [
         "border-b-2",
-        "border-emerald-600",
+        "border-[#c6922c]",
         "bg-white",
-        "text-emerald-800",
+        "text-[#590a14]",
       ];
       const inactiveClasses = [
         "text-slate-500",

@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+:root {
+  --maroon-950: #3d060d;
+  --maroon-900: #590a14;
+  --maroon-800: #6f0f1b;
+  --maroon-700: #871624;
+  --gold-500: #c6922c;
+  --gold-700: #8a5d0c;
+  --ivory-50: #fcfbf8;
+}
+
 @layer base {
   html,
   body {
@@ -12,8 +22,9 @@
 }
 
 .course-glow {
-  background: rgba(219, 234, 254, 0.8);
-  box-shadow: 0 0 14px rgba(37, 99, 235, 0.24);
+  background: rgba(251, 243, 219, 0.9);
+  box-shadow: 0 0 14px rgba(138, 93, 12, 0.22);
+  border: 1px solid rgba(198, 146, 44, 0.35);
   border-radius: 0.375rem;
   padding: 0.1rem 0.4rem;
 }
